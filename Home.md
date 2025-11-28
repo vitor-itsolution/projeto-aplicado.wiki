@@ -1,1 +1,411 @@
-Welcome to the projeto-aplicado wiki!
+# Plataforma de Mensageria Corporativa (Event Hub Interno com RabbitMQ)
+## Documento de Arquitetura de Software (DAS)
+
+---
+
+# 1. Introdução
+
+A integração entre sistemas corporativos é um dos principais desafios em arquiteturas modernas. Aplicações legadas, microserviços recém-implementados, sistemas de terceiros e múltiplas soluções internas necessitam trocar informações de forma contínua, confiável e escalável.
+
+Historicamente, a organização utilizava integrações ponto-a-ponto baseadas em REST síncrono, o que gerava alto acoplamento, fragilidade e grande esforço de manutenção. Para resolver esse cenário, este trabalho apresenta uma **Plataforma de Mensageria Corporativa (Event Hub Interno)**, construída sobre **RabbitMQ** como mecanismo de mensageria central, com o objetivo de:
+
+- centralizar a entrega de eventos  
+- promover uma arquitetura orientada a eventos, desacoplada e resiliente  
+- viabilizar a evolução independente dos sistemas integrados  
+
+---
+
+# 2. Problema de Negócio
+
+A empresa enfrenta dificuldades significativas na comunicação entre sistemas internos. A ausência de uma camada intermediária de mensageria causa:
+
+- Alto acoplamento entre sistemas  
+- Falhas em cascata quando um sistema fica indisponível  
+- Ausência de reprocessamento automático  
+- Baixa observabilidade de integrações  
+- Crescimento desordenado de integrações ponto-a-ponto  
+- Lentidão na evolução de novos serviços e integrações  
+
+Isso impacta diretamente áreas críticas como estoque, pedidos, faturamento e atendimento ao cliente, comprometendo a confiabilidade operacional e a escalabilidade da solução como um todo.
+
+---
+
+## 2.1 Objetivo
+
+Criar uma **plataforma unificada de eventos** que atue como um **Event Hub interno**, utilizando **RabbitMQ** como broker de mensagens, com as seguintes capacidades:
+
+- Processamento assíncrono  
+- Suporte a alto volume de mensagens de negócio  
+- Dead Letter Queue (DLQ) e retry automático  
+- Governança centralizada de tópicos/filas e contratos de eventos  
+- Observabilidade (logs, métricas e tracing distribuído)  
+- Segurança robusta (autenticação, autorização e criptografia)  
+- Padronização de integrações entre sistemas internos e externos  
+
+---
+
+# 3. Requisitos
+
+## 3.1 Requisitos Funcionais (RF)
+
+- **RF001:** Permitir que sistemas publiquem eventos em tópicos/filas específicas (exchanges + queues no RabbitMQ).  
+- **RF002:** Suportar múltiplos tipos de eventos de negócio (ex.: `PedidoCriado`, `EstoqueAtualizado`, `ClienteRegistrado`).  
+- **RF003:** Permitir que serviços consumidores assinem e processem eventos conforme regras de roteamento (bindings).  
+- **RF004:** Armazenar histórico de eventos, status de processamento e erros em um Event Store.  
+- **RF005:** Permitir reprocessamento manual e automático de mensagens que falharam (retry + DLQ).  
+- **RF006:** Disponibilizar um dashboard de monitoramento (métricas, filas, DLQs, taxa de consumo, etc.).  
+- **RF007:** Permitir criação e configuração de filas/tópicos via API ou interface administrativa.  
+- **RF008:** Autenticar e autorizar produtores e consumidores com credenciais de aplicação e perfis de acesso.  
+- **RF009:** Suportar modelos de consumo *pull* (consumidores conectados) e integração com *webhooks* quando aplicável.  
+- **RF010:** Expor uma API REST para publicação de eventos (Producer API) e funções administrativas básicas.
+
+---
+
+## 3.2 Requisitos Não Funcionais (RNF)
+
+### Escalabilidade
+- **RNF001** – A plataforma deve suportar escalabilidade horizontal de consumidores e instâncias da Producer API.  
+- **RNF002** – Deve suportar picos de carga sem impactar a experiência dos sistemas produtores (bufferização via filas).
+
+### Disponibilidade
+- **RNF003** – A solução deve garantir disponibilidade mínima de 99,5%.  
+- **RNF004** – Falhas nos consumidores não devem bloquear a publicação de novos eventos.
+
+### Segurança
+- **RNF005** – Autenticação baseada em OAuth2 (client credentials) e/ou credenciais específicas para cada produtor/consumidor.  
+- **RNF006** – Comunicação criptografada via TLS 1.2 ou superior.  
+- **RNF007** – Auditoria de operações administrativas e rastreabilidade de eventos críticos.
+
+### Observabilidade
+- **RNF008** – Logs estruturados para todos os componentes.  
+- **RNF009** – Tracing distribuído utilizando OpenTelemetry ou solução equivalente.  
+- **RNF010** – Métricas de processamento (throughput, latência, tamanho de filas, número de falhas, etc.).
+
+### Manutenibilidade
+- **RNF011** – A solução deve adotar princípios de Clean Architecture nos microserviços.  
+- **RNF012** – APIs documentadas com OpenAPI/Swagger, facilitando consumo e evolução.
+
+---
+
+# 4. C4-1 – System Context (Mermaid)
+
+```mermaid
+flowchart TB
+    %% Estilos opcionais (podem ser removidos se o renderizador não suportar)
+    classDef person fill:#fef3c7,stroke:#d97706,color:#111;
+    classDef system fill:#e0f2fe,stroke:#0284c7,color:#111;
+    classDef external fill:#f3e8ff,stroke:#7c3aed,color:#111;
+
+    User["Analistas / Desenvolvedores"]:::person
+    ERP["ERP / Sistemas Legados"]:::external
+    CRM["CRM / Sistemas Externos"]:::external
+
+    subgraph Platform["Plataforma de Mensageria Corporativa"]
+        API["Producer API"]:::system
+        EventBus["RabbitMQ (Event Bus)"]:::system
+        Portal["Management Portal"]:::system
+        Consumers["Consumer Services"]:::system
+    end
+
+    User --> Portal
+    ERP --> API
+    CRM --> API
+    API --> EventBus
+    EventBus --> Consumers
+    Consumers --> ERP
+    Consumers --> CRM
+``` 
+
+---
+
+# 5. C4-2 – Containers
+
+```mermaid
+flowchart TB
+
+    subgraph ProducerSide["Produtores"]
+        App["Sistemas Produtores (ERP, CRM, Microserviços, Aplicações Legadas)"]
+        ProducerAPI["Producer API\n(REST)"]
+    end
+
+    subgraph Messaging["Camada de Mensageria"]
+        Rabbit["RabbitMQ\n(Exchanges + Queues)"]
+        DLQ["Dead Letter Queues"]
+    end
+
+    subgraph ConsumersSide["Consumidores"]
+        C1["PedidoService"]
+        C2["EstoqueService"]
+        C3["ClienteService"]
+    end
+
+    subgraph Management["Gestão e Observabilidade"]
+        Portal["Management Portal\n(Admin / Dashboard)"]
+        EventStore["Event Store\n(CosmosDB / DynamoDB / SQL)"]
+        Observability["Observability Stack\n(App Insights / Prometheus / Logs)"]
+    end
+
+    App --> ProducerAPI
+    ProducerAPI --> Rabbit
+    Rabbit --> C1
+    Rabbit --> C2
+    Rabbit --> C3
+    Rabbit --> DLQ
+    C1 --> EventStore
+    C2 --> EventStore
+    C3 --> EventStore
+    Portal --> EventStore
+    Portal --> DLQ
+    Observability --> C1
+    Observability --> C2
+    Observability --> C3
+    Observability --> ProducerAPI
+    Observability --> Rabbit
+```
+
+---
+
+# 6. C4-3 – Componentes (EventoProcessadorService)
+
+```mermaid
+flowchart TB
+
+    subgraph APILayer["API Layer"]
+        Health["/health"]
+        Metrics["/metrics"]
+    end
+
+    subgraph ApplicationLayer["Application Layer"]
+        Router["EventRouter"]
+        Handler["EventHandler"]
+        Retry["RetryManager"]
+        DLQHandler["DeadLetterHandler"]
+    end
+
+    subgraph DomainLayer["Domain Layer"]
+        Evento["Aggregate: Evento"]
+        Mensagem["Value Object: Mensagem"]
+        Erro["Entity: ErroEvento"]
+    end
+
+    subgraph InfrastructureLayer["Infrastructure Layer"]
+        BusConnector["RabbitMQ Connector"]
+        Repo["Event Repository"]
+        Integracoes["External APIs / Systems"]
+    end
+
+    Health --> Router
+    Metrics --> Router
+
+    BusConnector --> Router
+    Router --> Handler
+    Handler --> Evento
+    Handler --> Mensagem
+    Handler --> Repo
+    Handler --> Integracoes
+    Handler --> Retry
+    Retry --> DLQHandler
+    DLQHandler --> Repo
+```
+
+---
+
+# 7. ADRs – Decisões Arquiteturais
+
+## ADR-001 – Adoção de Arquitetura Orientada a Eventos
+**Decisão:** Adotar uma arquitetura orientada a eventos (Event-Driven Architecture) como base da integração entre sistemas.
+
+**Contexto:** Integrações ponto-a-ponto síncronas via REST geram alto acoplamento, falhas em cascata e dificuldade de evolução.
+
+**Justificativa:**
+
+- Desacoplamento entre produtores e consumidores.
+
+- Tolerância a falhas (fila como buffer).
+
+- Melhor capacidade de escalar consumidores conforme demanda.
+
+- Facilidade para inclusão de novos consumidores de eventos.
+
+**Trade-offs:**
+
+- Maior complexidade de observabilidade e troubleshooting.
+
+- Necessidade de disciplina no desenho de contratos de eventos.
+
+---
+
+## ADR-002 – Uso de RabbitMQ como Event Bus
+
+**Decisão:** Utilizar RabbitMQ como broker de mensagens central da Plataforma de Mensageria Corporativa.
+
+**Contexto:** Havia a possibilidade de utilização de Apache Kafka ou serviços gerenciados como Azure Event Hubs, porém a necessidade é predominantemente de mensageria transacional, filas com processamento individual e mecanismos de retry/DLQ, não de streaming massivo de dados.
+
+**Justificativa:** 
+
+- Modelo de filas tradicional (AMQP) adequado para integrações de sistemas de negócio.
+
+- Suporte nativo a exchanges, bindings, routing keys e DLQs, facilitando padrões como:
+
+- Work Queue
+
+- Pub/Sub
+
+- Routing
+
+- Retry + DLQ
+
+- Simplicidade de operação e curva de aprendizado menor em comparação com Kafka.
+
+- Ampla adoção no mercado, documentação madura e clientes em diversas linguagens.
+
+- Pode ser hospedado on-premises ou em cloud (Azure, AWS, etc.) sem acoplamento a um único provedor.
+
+**Trade-offs:**
+
+- Não é otimizado para cenários de streaming de altíssimo volume e retenção longa de eventos como Kafka.
+
+- Clusterização com alta disponibilidade requer configuração adequada de topologia (mirroring, quorum queues, etc.).
+
+---
+
+## ADR-003 – Producer API com API Gateway
+**Decisão:** Centralizar a entrada de eventos via Producer API, exposta por um API Gateway.
+
+**Justificativa:** 
+
+- Padroniza autenticação, autorização e versionamento.
+
+- Facilita o controle de contratos dos eventos.
+
+- Permite inspeção e enriquecimento de metadados ao publicar no RabbitMQ.
+
+**Trade-offs:**
+
+- Introduz uma camada adicional no caminho de entrada, com pequena latência extra.
+
+---
+
+## ADR-004 – Clean Architecture nos Microserviços
+
+**Decisão:** Adotar princípios de Clean Architecture (camadas Application, Domain, Infrastructure) para os microserviços consumidores.
+
+**Justificativa:**
+
+- Independência de frameworks e do próprio RabbitMQ no domínio.
+
+- Melhor testabilidade das regras de negócio.
+
+- Facilidade de evolução, substituição de tecnologias de mensageria ou persistência no futuro.
+
+**Trade-offs:**
+
+- Estrutura inicial de código mais elaborada.
+
+- Requer disciplina das equipes no respeito às fronteiras de camadas.
+
+---
+
+## ADR-005 – OpenTelemetry
+
+**Decisão:**  Utilizar OpenTelemetry (ou solução equivalente suportada pela plataforma) para rastreabilidade e métricas distribuídas.
+
+**Justificativa:**
+
+- Permite rastrear o caminho de um evento desde o produtor, passando pelo RabbitMQ, até os consumidores.
+
+- Facilita a identificação de gargalos e falhas.
+
+- Integra-se bem com ferramentas de observabilidade em Azure e AWS.
+
+**Trade-offs:**
+
+- Introduz overhead mínimo de instrumentação.
+
+- Necessidade de configuração e padronização de correlação de IDs (traceId, spanId).
+
+---
+
+# 8. Visão de Implantação
+
+## 8.1 Azure Deployment
+
+Na Azure, a solução pode ser implantada com a seguinte estrutura:
+
+Azure API Management – Exposição da Producer API para sistemas internos/externos, com políticas de segurança, rate limiting e logging.
+
+RabbitMQ – Hospedado em:
+
+Azure Container Apps,
+
+ou Azure Kubernetes Service (AKS),
+
+ou VMs Linux dedicadas,
+conforme os requisitos de elasticidade e controle operacional.
+
+Azure Container Apps / AKS – Execução dos microserviços consumidores (PedidoService, EstoqueService, etc.).
+
+Cosmos DB / Azure SQL – Event Store para histórico de eventos e metadados.
+
+Application Insights + Azure Monitor + Log Analytics – Observabilidade (logs, métricas, traces).
+
+Azure Key Vault – Armazenamento de segredos (credenciais do RabbitMQ, conexões de banco, etc.).
+
+Fluxo (alto nível):
+
+```
+Sistemas Produtores
+    ↓
+Azure API Management
+    ↓
+Producer API (Container Apps / AKS)
+    ↓
+RabbitMQ (Exchanges / Queues / DLQ)
+    ↓
+Microserviços Consumidores (Container Apps / AKS)
+    ↓
+Sistemas de Destino / Bancos / CRMs / ERPs
+``` 
+
+---
+
+## 8.2 AWS Deployment
+
+Na AWS, uma topologia equivalente pode ser adotada:
+
+Amazon API Gateway – Exposição da Producer API.
+
+RabbitMQ via:
+
+Amazon MQ (RabbitMQ gerenciado),
+
+ou instâncias em EC2 gerenciadas pela equipe de infraestrutura.
+
+AWS Lambda / ECS / EKS – Execução dos consumidores.
+
+DynamoDB ou RDS – Event Store.
+
+CloudWatch + X-Ray – Métricas, logs e tracing distribuído.
+
+AWS KMS + IAM – Gestão de chaves e permissões.
+
+---
+
+# 9. Conclusão
+
+A adoção de uma Plataforma de Mensageria Corporativa baseada em RabbitMQ endereça diretamente os desafios de integração da organização, promovendo:
+
+- Redução significativa do acoplamento entre sistemas.
+
+- Aumento da resiliência a falhas e picos de carga.
+
+- Capacidade de reprocessamento controlado de mensagens (DLQ e retries).
+
+- Melhor governança sobre contratos de eventos e integrações.
+
+- Observabilidade aprimorada, facilitando suporte e evolução.
+
+Do ponto de vista de Arquitetura de Software, a solução alinha-se a boas práticas modernas como Event-Driven Architecture, Microservices, Clean Architecture e Cloud-Native, oferecendo uma base sólida para expansão e evolução tecnológica futura.
+
+---
+
