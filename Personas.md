@@ -143,9 +143,3 @@
 
 ---
 
-# ✔ Documento Finalizado
-Este arquivo contém:
-- 2 Personas completas  
-- 2 Mapas de Empatia completos  
-
-Pronto para uso em TCC, apresentações ou documentação de arquitetura.
