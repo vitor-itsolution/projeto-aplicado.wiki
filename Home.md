@@ -166,44 +166,76 @@ flowchart TB
 ```mermaid
 flowchart TB
 
-    subgraph ProducerSide["Produtores"]
-        App["Sistemas Produtores (ERP, CRM, Microserviços, Aplicações Legadas)"]
-        ProducerAPI["Producer API\n(REST)"]
+    %% ===================== PRODUTORES =====================
+    subgraph ProducerSide["Produtores de Eventos"]
+        ERP["ERP Corporativo\n(TOTVS / SAP)"]
+        CRM["CRM de Relacionamento"]
+        PortalPedidos["Portal de Pedidos"]
+        Logistica["Serviço de Logística e Expedição"]
+        Legado["Aplicações Legadas Internas"]
+        Microsservicos["Microserviços Modernos\n(.NET / Node.js)"]
+        ProducerAPI["Producer API\n(REST / gRPC)"]
     end
 
-    subgraph Messaging["Camada de Mensageria"]
+    ERP --> ProducerAPI
+    CRM --> ProducerAPI
+    PortalPedidos --> ProducerAPI
+    Logistica --> ProducerAPI
+    Legado --> ProducerAPI
+    Microsservicos --> ProducerAPI
+
+    %% ===================== MENSAGERIA =====================
+    subgraph Messaging["Camada de Mensageria – RabbitMQ"]
         Rabbit["RabbitMQ\n(Exchanges + Queues)"]
-        DLQ["Dead Letter Queues"]
+        DLQ["Dead Letter Queues\n(Filas de Mensagens Mortas)"]
     end
 
-    subgraph ConsumersSide["Consumidores"]
-        C1["PedidoService"]
-        C2["EstoqueService"]
-        C3["ClienteService"]
+    ProducerAPI --> Rabbit
+
+    %% ===================== CONSUMIDORES =====================
+    subgraph ConsumersSide["Serviços Consumidores (Microserviços)"]
+        PedidoSvc["PedidoService"]
+        EstoqueSvc["EstoqueService"]
+        FaturamentoSvc["FaturamentoService"]
+        ClienteSvc["ClienteService"]
+        LogisticaSvc["LogisticaService"]
+        NotificacaoSvc["NotificacaoService"]
     end
 
+    Rabbit --> PedidoSvc
+    Rabbit --> EstoqueSvc
+    Rabbit --> FaturamentoSvc
+    Rabbit --> ClienteSvc
+    Rabbit --> LogisticaSvc
+    Rabbit --> NotificacaoSvc
+    Rabbit --> DLQ
+
+    %% ===================== GESTÃO E OBSERVABILIDADE =====================
     subgraph Management["Gestão e Observabilidade"]
         Portal["Management Portal\n(Admin / Dashboard)"]
         EventStore["Event Store\n(CosmosDB / DynamoDB / SQL)"]
         Observability["Observability Stack\n(App Insights / Prometheus / Logs)"]
     end
 
-    App --> ProducerAPI
-    ProducerAPI --> Rabbit
-    Rabbit --> C1
-    Rabbit --> C2
-    Rabbit --> C3
-    Rabbit --> DLQ
-    C1 --> EventStore
-    C2 --> EventStore
-    C3 --> EventStore
+    PedidoSvc --> EventStore
+    EstoqueSvc --> EventStore
+    FaturamentoSvc --> EventStore
+    ClienteSvc --> EventStore
+    LogisticaSvc --> EventStore
+    NotificacaoSvc --> EventStore
+
     Portal --> EventStore
     Portal --> DLQ
-    Observability --> C1
-    Observability --> C2
-    Observability --> C3
+
+    Observability --> PedidoSvc
+    Observability --> EstoqueSvc
+    Observability --> FaturamentoSvc
+    Observability --> ClienteSvc
+    Observability --> LogisticaSvc
+    Observability --> NotificacaoSvc
     Observability --> ProducerAPI
     Observability --> Rabbit
+
 ```
 
 ---
