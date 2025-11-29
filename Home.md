@@ -1,37 +1,39 @@
 # Plataforma de Mensageria Corporativa (Event Hub Interno com RabbitMQ)
 
-# 1. Introdução
+# 1.0 Análise de Contexto – Empresa IT Solution
 
-A integração entre sistemas corporativos tornou-se um dos maiores desafios em arquiteturas modernas, especialmente em ambientes onde convivem aplicações legadas, microserviços recém-implementados, sistemas de terceiros e diversas soluções internas desenvolvidas ao longo do tempo. Na organização analisada, coexistem sistemas como:
+A **IT Solution** é uma empresa especializada no desenvolvimento de soluções corporativas para setores como indústria, logística, varejo e serviços. Ao longo dos anos, a organização ampliou seu portfólio tecnológico, incorporando desde aplicações legadas até microserviços modernos, além de múltiplas integrações com sistemas de terceiros. Esse crescimento, embora positivo, trouxe um ambiente heterogêneo e complexo, no qual a integração entre sistemas tornou-se um dos maiores desafios.
 
-- **ERP Corporativo (TOTVS/SAP)** – responsável por processos de vendas, estoque e faturamento.  
-- **CRM de Relacionamento** – utilizado para atendimento ao cliente, campanhas e registro de interações.  
-- **Portal de Pedidos** – aplicação web utilizada por clientes e parceiros para registrar demandas em tempo real.  
-- **Serviço de Logística e Expedição** – módulo responsável por atualização de rastreamento, notas e transportadoras.  
-- **Aplicações Legadas Internas** – rotinas de integração via scripts, jobs SQL e APIs monolíticas.  
-- **Microserviços Modernos** – desenvolvidos em .NET e Node.js, responsáveis por novos domínios como preços, estoque distribuído e conciliação.  
+No ecossistema atual da IT Solution convivem:
 
-Todos esses sistemas precisam compartilhar dados e eventos para manter processos de negócio integrados, como criação de pedidos, atualização de estoque, confirmação de faturamento, sincronização de clientes e notificações operacionais.
+- **ERP Corporativo (TOTVS/SAP)** – responsável pelos processos financeiros, fiscais, de vendas, estoque e faturamento dos clientes atendidos.  
+- **CRM de Relacionamento** – utilizado para gestão de clientes, campanhas, atendimento e pós-venda.  
+- **Portal de Pedidos** – solução web integrada utilizada por parceiros e clientes para registrar solicitações em tempo real.  
+- **Serviços de Logística e Expedição** – módulos que tratam rastreamento, emissão de notas, integração com transportadoras e SLA de entrega.  
+- **Aplicações Legadas Internas** – compostas por rotinas em SQL, scripts e APIs monolíticas que ainda sustentam parte dos processos.  
+- **Microserviços Modernos** – implementados em .NET e Node.js, responsáveis por novas funcionalidades como pricing, conciliação e estoques distribuídos.
 
-Historicamente, essas integrações foram implementadas de forma **ponto-a-ponto utilizando REST síncrono**, criando um cenário com:
+Todos esses sistemas, tanto internos quanto entregues a clientes, necessitam trocar informações continuamente para garantir consistência operacional em fluxos como: criação de pedidos, atualização de estoque, processamento de faturamento, sincronização de clientes, notificações em tempo real e integrações multi-plataforma.
 
-- alto acoplamento entre sistemas,  
-- dependência direta da disponibilidade dos serviços,  
-- lentidão em momentos de pico,  
-- falhas em cascata quando um serviço fica indisponível,  
-- grande esforço manual para rastrear e corrigir erros,  
-- dificuldade de evolução e manutenção devido ao crescimento desordenado das integrações.  
+Historicamente, a IT Solution implementou grande parte dessas integrações de forma **ponto-a-ponto**, utilizando principalmente **REST síncrono**. Esse modelo, inicialmente simples, evoluiu para um ambiente altamente acoplado, resultando em:
 
-Esse ambiente fragmentado gerou retrabalho frequente, inconsistências operacionais e limitações para escalabilidade.
+- dependência direta da disponibilidade dos serviços integrados;  
+- lentidão e instabilidade em períodos de maior carga;  
+- falhas em cascata quando um serviço se torna indisponível;  
+- dificuldade elevada para rastrear erros de comunicação;  
+- necessidade constante de manutenção corretiva e intervenções manuais;  
+- crescimento desordenado de integrações, dificultando governança;  
+- limitação da escalabilidade para novos clientes e serviços.
 
-Para solucionar esse cenário, este trabalho propõe a criação de uma **Plataforma de Mensageria Corporativa (Event Hub Interno)** utilizando **RabbitMQ** como mecanismo central de troca de mensagens. O objetivo da solução é:
+Esse cenário, comum em empresas que passaram por um processo de expansão tecnológica rápida, impacta diretamente a experiência dos clientes atendidos pela IT Solution e compromete a eficiência das operações internas.
 
-- **centralizar a entrega de eventos entre todos os sistemas envolvidos**,  
-- **reduzir drasticamente o acoplamento** entre aplicações dependentes,  
-- **promover uma arquitetura orientada a eventos**, capaz de absorver falhas e picos de carga,  
-- **aumentar a resiliência, rastreabilidade e governança** das integrações,  
-- **permitir que sistemas possam evoluir independentemente**, sem impactar todo o ecossistema corporativo.  
+Para superar essas limitações, este trabalho propõe a implantação de uma **Plataforma de Mensageria Corporativa (Event Hub Interno)** utilizando **RabbitMQ** como mecanismo central de troca de mensagens. A solução objetiva:
 
-A adoção desta plataforma cria uma base sólida para evolução arquitetural, modernização contínua dos sistemas e suporte a novos requisitos de integração corporativa.
+- **centralizar a entrega e o roteamento de eventos** entre todos os sistemas envolvidos;  
+- **reduzir o acoplamento** e permitir evolução independente das aplicações;  
+- **estabelecer uma arquitetura orientada a eventos**, mais resiliente e escalável;  
+- **aumentar a capacidade de absorção de picos de carga** e minimizar falhas em cascata;  
+- **melhorar a rastreabilidade**, auditoria e governança das integrações;  
+- **oferecer uma base tecnológica moderna** que viabilize novos produtos e integrações oferecidos pela IT Solution a seus clientes.
 
----
+A adoção dessa plataforma cria uma fundação sólida para modernização contínua, aceleração da entrega de novos serviços e ampliação da robustez das soluções fornecidas pela IT Solution a seus clientes.
