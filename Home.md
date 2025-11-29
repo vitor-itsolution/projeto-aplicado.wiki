@@ -245,42 +245,81 @@ flowchart TB
 ```mermaid
 flowchart TB
 
-    subgraph APILayer["API Layer"]
-        Health["/health"]
-        Metrics["/metrics"]
+    %% ===================== CAMADAS =====================
+
+    subgraph APILayer["API Layer – PedidoService"]
+        Health["Endpoint: /health"]
+        Metrics["Endpoint: /metrics"]
     end
 
     subgraph ApplicationLayer["Application Layer"]
-        Router["EventRouter"]
-        Handler["EventHandler"]
-        Retry["RetryManager"]
-        DLQHandler["DeadLetterHandler"]
+        PedidoEventRouter["PedidoEventRouter"]
+        PedidoEventHandler["PedidoEventHandler"]
+        RetryManager["RetryManager"]
+        DeadLetterHandler["DeadLetterHandler"]
     end
 
     subgraph DomainLayer["Domain Layer"]
-        Evento["Aggregate: Evento"]
-        Mensagem["Value Object: Mensagem"]
-        Erro["Entity: ErroEvento"]
+        PedidoAgg["Aggregate: Pedido"]
+        MensagemVO["Value Object: MensagemPedido"]
+        ErroEvento["Entity: ErroProcessamentoEvento"]
+        RegrasNegocio["Domain Service: Regras de Pedido"]
     end
 
     subgraph InfrastructureLayer["Infrastructure Layer"]
-        BusConnector["RabbitMQ Connector"]
-        Repo["Event Repository"]
-        Integracoes["External APIs / Systems"]
+        RabbitConnector["RabbitMQ Connector\n(Consumer / Publisher)"]
+        EventStoreRepo["Event Store Repository"]
+        ERPClient["ERP Client\n(TOTVS / SAP API)"]
+        PortalPedidosClient["Portal de Pedidos Client"]
+        LogisticaClient["Logística Client"]
     end
 
-    Health --> Router
-    Metrics --> Router
+    %% ===================== SISTEMAS EXTERNOS (REFERÊNCIA) =====================
 
-    BusConnector --> Router
-    Router --> Handler
-    Handler --> Evento
-    Handler --> Mensagem
-    Handler --> Repo
-    Handler --> Integracoes
-    Handler --> Retry
-    Retry --> DLQHandler
-    DLQHandler --> Repo
+    ERP["ERP Corporativo\n(TOTVS / SAP)"]
+    PortalPedidos["Portal de Pedidos"]
+    Logistica["Serviço de Logística e Expedição"]
+    EventStore["Event Store\n(CosmosDB / DynamoDB / SQL)"]
+    RabbitMQ["RabbitMQ\n(Exchange / Queue / DLQ)"]
+
+    %% ===================== FLUXO INTERNO =====================
+
+    %% API Layer apenas expõe status/metrics
+    Health --> PedidoEventRouter
+    Metrics --> PedidoEventRouter
+
+    %% Conector de mensagem recebendo eventos do RabbitMQ
+    RabbitMQ --> RabbitConnector
+    RabbitConnector --> PedidoEventRouter
+
+    %% Router decide qual handler chamar
+    PedidoEventRouter --> PedidoEventHandler
+
+    %% Handler interage com domínio
+    PedidoEventHandler --> PedidoAgg
+    PedidoEventHandler --> MensagemVO
+    PedidoEventHandler --> RegrasNegocio
+    PedidoEventHandler --> ErroEvento
+
+    %% Persistência em Event Store
+    PedidoEventHandler --> EventStoreRepo
+    EventStoreRepo --> EventStore
+
+    %% Integrações externas de negócio
+    PedidoEventHandler --> ERPClient
+    PedidoEventHandler --> PortalPedidosClient
+    PedidoEventHandler --> LogisticaClient
+
+    ERPClient --> ERP
+    PortalPedidosClient --> PortalPedidos
+    LogisticaClient --> Logistica
+
+    %% Retry e DLQ
+    PedidoEventHandler --> RetryManager
+    RetryManager --> DeadLetterHandler
+    DeadLetterHandler --> EventStoreRepo
+    DeadLetterHandler --> RabbitMQ
+
 ```
 
 ---
