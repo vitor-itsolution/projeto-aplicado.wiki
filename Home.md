@@ -2,8 +2,6 @@
 
 # 1. Introdução
 
-# Resumo do Problema – Plataforma de Mensageria Corporativa (RabbitMQ)
-
 A integração entre sistemas corporativos tornou-se um dos maiores desafios em arquiteturas modernas, especialmente em ambientes onde convivem aplicações legadas, microserviços recém-implementados, sistemas de terceiros e diversas soluções internas desenvolvidas ao longo do tempo. Na organização analisada, coexistem sistemas como:
 
 - **ERP Corporativo (TOTVS/SAP)** – responsável por processos de vendas, estoque e faturamento.  
