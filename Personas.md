@@ -24,36 +24,8 @@
 
 # Mapa de Empatia – Desenvolvedor Backend
 
-## 1. O que Lucas **Vê**
-- Integrações instáveis  
-- Falta de rastreabilidade  
-- Logs dispersos  
+<img width="1536" alt="ChatGPT Image 29 de nov  de 2025, 15_55_39" src="https://github.com/user-attachments/assets/fef2d1c9-67b1-4831-841d-235c5f41be00" />
 
-## 2. O que Lucas **Ouve**
-- “A integração falhou novamente”  
-- Pressão por entregas rápidas  
-- Chamados urgentes  
-
-## 3. O que Lucas **Pensa e Sente**
-- Sente-se limitado pela arquitetura atual  
-- Acredita que event-driven resolve problemas  
-- Fica frustrado com inconsistências sistêmicas  
-
-## 4. O que Lucas **Fala e Faz**
-- Sobe hotfixes  
-- Monitora logs manualmente  
-- Debate padrões com o time  
-
-## 5. **Dores**
-- Baixa autonomia  
-- Falta de padrões  
-- Dependência de testes manuais  
-
-## 6. **Ganhos Esperados**
-- Menos retrabalho  
-- Padrões consolidados de eventos  
-- Maior produtividade  
-- Observabilidade clara  
 
 ---
 
