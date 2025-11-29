@@ -34,7 +34,7 @@
 
 ---
 
-## DIAGRAMA SMART (mermaid)
+## DIAGRAMA SMART
 ```mermaid
 flowchart TD
 
