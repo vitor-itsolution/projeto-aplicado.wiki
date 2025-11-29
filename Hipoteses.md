@@ -11,7 +11,7 @@
 | Falta de escalabilidade e lentidão em picos de carga | A arquitetura ponto-a-ponto não absorve variações de tráfego entre sistemas. | 5 | 2 | 3 | 10 | Média | Médio |
 | Inconsistências entre sistemas impactando decisões | A falta de confiabilidade em fluxos críticos compromete rotinas de negócio (pedidos, estoque, faturamento). | 4 | 4 | 2 | 10 | Média | Alto |
 
-## 🔎 Resumo das Hipóteses Priorizadas
+## Resumo das Hipóteses Priorizadas
 
 ### Alta Prioridade
 - Falhas recorrentes entre integrações devido ao acoplamento.  
