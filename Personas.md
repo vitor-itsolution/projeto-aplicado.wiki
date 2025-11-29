@@ -4,7 +4,7 @@
 
 # Persona 1 - Mariana Souza
 
-<img width="1536" height="800" alt="Mariana Souza" src="https://github.com/user-attachments/assets/edd992a9-13ab-4537-ae8e-1b887b258d0a" />
+<img width="1536" alt="Mariana Souza" src="https://github.com/user-attachments/assets/edd992a9-13ab-4537-ae8e-1b887b258d0a" />
 
 ---
 
