@@ -8,73 +8,17 @@
 
 ---
 
-# Mapa de Empatia – Analista de Operações
+# Mapa de Empatia – Mariana Souza
 
-## 1. O que Mariana **Vê**
-- Painéis fragmentados  
-- Falta de rastreabilidade  
-- Falhas recorrentes entre integrações  
+<img width="1536" alt="ChatGPT Image 29 de nov  de 2025, 15_22_43" src="https://github.com/user-attachments/assets/bdb9bf95-fd25-46b1-9ea0-68d3f2f414b0" />
 
-## 2. O que Mariana **Ouve**
-- Reclamações de usuários  
-- Pressão por SLA  
-- Solicitações constantes de reprocessamento  
-
-## 3. O que Mariana **Pensa e Sente**
-- Preocupação com incidentes críticos  
-- Frustração com processos manuais  
-- Insegurança devido à falta de autonomia  
-
-## 4. O que Mariana **Fala e Faz**
-- Reporta falhas  
-- Cria planilhas próprias  
-- Solicita apoio da TI  
-
-## 5. **Dores**
-- Reprocessamento difícil  
-- Falta de governança  
-- Retrabalho frequente  
-
-## 6. **Ganhos Esperados**
-- Autonomia operacional  
-- Processos automáticos  
-- Monitoramento em tempo real  
 
 ---
 
 # Persona 2
 
-## **Nome:** Lucas Albuquerque  
-**Idade:** 28 anos  
-**Cargo:** Desenvolvedor Backend / Integrador  
-**Experiência:** 4 anos  
-**Local:** São Paulo – SP
+<img width="1536" alt="Perfil Comportamental Lucas" src="https://github.com/user-attachments/assets/3e13438a-5dbe-4907-bb4b-60ca99e09381" />
 
-### Responsabilidades
-- Desenvolver integrações entre serviços  
-- Construir produtores e consumidores de eventos  
-- Garantir estabilidade e segurança das APIs  
-- Acompanhar pipelines DevOps  
-- Realizar correções de falhas  
-
-### Objetivos
-- Criar integrações robustas  
-- Reduzir retrabalho  
-- Automatizar validações e deploys  
-- Trabalhar em uma arquitetura moderna  
-
-### Dores / Frustrações
-- APIs frágeis e acopladas  
-- Falta de logs padronizados  
-- Dificuldade para debug de integrações  
-- Falta de padronização dos eventos  
-
-### Necessidades
-- Mensageria confiável e padronizada  
-- Retry e DLQ automáticos  
-- Documentação clara  
-- Observabilidade integrada  
-- Ambiente de testes simples  
 
 ---
 
