@@ -39,31 +39,32 @@
 ```mermaid
 flowchart TD
 
-    S["**S – Específica**<br>Implementar uma plataforma corporativa unificada de mensageria usando RabbitMQ para desacoplar sistemas, reduzir integrações ponto-a-ponto e suportar arquitetura orientada a eventos com DLQ, retries e consumo assíncrono."]
+    S["**S – Específica**<br>
+    Implantar uma plataforma corporativa unificada de mensageria usando RabbitMQ para desacoplar sistemas, reduzir integrações ponto-a-ponto e suportar arquitetura orientada a eventos com DLQ, retries e consumo assíncrono."]
 
     M["**M – Mensurável**<br>
     • Reduzir 70% das integrações ponto-a-ponto.<br>
     • Reduzir 60% das falhas entre sistemas.<br>
     • Processar +5.000 eventos/min.<br>
-    • Disponibilidade ≥ 99,5%.<br>
-    • Aumentar resiliência em 90%."]
+    • Garantir disponibilidade ≥ 99,5%.<br>
+    • Aumentar resiliência das integrações em 90%."]
 
     A["**A – Atingível**<br>
-    • Baseado em tecnologias maduras.<br>
-    • Microserviços permitem adoção escalonada.<br>
-    • Observabilidade completa.<br>
-    • Escalável horizontalmente."]
+    • Entregar toda a documentação completa da solução já construída:<br>
+      problema, requisitos, C4-1/2/3, ADRs, personas, mapa de empatia, SMART<br>
+      e visão de implantação.<br>
+    • Uso de tecnologias maduras (RabbitMQ, containers, cloud)."]
 
     R["**R – Relevante**<br>
-    • Impacta diretamente pedidos, estoque e faturamento.<br>
-    • Reduz falhas de integração.<br>
-    • Permite evolução independente das aplicações.<br>
-    • Alinha com estratégia corporativa de modernização."]
+    • Resolve falhas que impactam pedidos, estoque e faturamento.<br>
+    • Reduz retrabalho e instabilidade.<br>
+    • Permite evolução independente dos sistemas.<br>
+    • Fundamenta estratégia corporativa de modernização e microserviços."]
 
     T["**T – Temporal**<br>
-    • MVP em 90 dias.<br>
-    • Migração em 6 meses.<br>
-    • Adoção completa em 12 meses."]
+    • Conclusão em **3 sprints de 7 dias** (total: 21 dias).<br>
+    • Entregas incrementais a cada sprint: modelagem → revisão → consolidação."]
 
     S --> M --> A --> R --> T
+
 ```
