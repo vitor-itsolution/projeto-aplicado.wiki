@@ -6,7 +6,7 @@
 * [Personas](https://github.com/vitor-itsolution/projeto-aplicado/wiki/Personas)
 * [C4 Model](https://github.com/vitor-itsolution/projeto-aplicado/wiki/C4-Model)
 * [Decisões Arquiteturais](https://github.com/vitor-itsolution/projeto-aplicado/wiki/Decis%C3%B5es-Arquiteturais)
-* [Visão de implantação](https://github.com/vitor-itsolution/projeto-aplicado/wiki/Visao-de-implantacao)
+* [Visão de implantação](https://github.com/vitor-itsolution/projeto-aplicado/wiki)
 * [Conclusão](https://github.com/vitor-itsolution/projeto-aplicado/wiki/Conclus%C3%A3o)
 
 
