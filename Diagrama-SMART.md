@@ -1,70 +1,40 @@
-```text
-+----------------------------------------------------------------------------------------+
-|                                     DIAGRAMA SMART                                     |
-|                       Plataforma de Mensageria Corporativa (RabbitMQ)                  |
-+----------------------+-----------------------------------------------------------------+
-| S – Específica       | Implantar uma plataforma corporativa unificada de mensageria    |
-| (Specific)           | baseada em RabbitMQ para desacoplar sistemas internos, reduzir  |
-|                      | integrações ponto-a-ponto e suportar arquitetura orientada a    |
-|                      | eventos, permitindo filas, DLQs, retries e consumo assíncrono.  |
-+----------------------+-----------------------------------------------------------------+
-| M – Mensurável       | • Reduzir em 70% o número de integrações ponto-a-ponto.         |
-| (Measurable)         | • Diminuir falhas de comunicação entre sistemas em 60%.         |
-|                      | • Aumentar resiliência de integração (DLQs + retries) em 90%.   |
-|                      | • Processar 5.000+ eventos/minuto de forma estável.             |
-|                      | • Garantir 99,5% de disponibilidade da mensageria.              |
-+----------------------+-----------------------------------------------------------------+
-| A – Atingível        | • Atingir a documentação completa da solução, incluindo         |
-| (Achievable)         |   problema, requisitos, modelos C4 (1,2,3), ADRs, personas,     |
-|                      |   mapa de empatia, SMART e visão de implantação já gerados.     |
-|                      | • Uso de tecnologias consolidadas (RabbitMQ, containers, cloud).|
-+----------------------+-----------------------------------------------------------------+
-| R – Relevante        | • Resolve falhas de integração que impactam faturamento,        |
-| (Relevant)           |   estoque e pedidos.                                            |
-|                      | • Permite evolução independente de sistemas.                    |
-|                      | • Reduz impacto operacional e esforços de suporte.              |
-|                      | • Fundamenta estratégia de modernização e microserviços.        |
-+----------------------+-----------------------------------------------------------------+
-| T – Temporal         | • Conclusão desta documentação em 3 sprints de 7 dias,          |
-| (Time-bound)         |   totalizando 21 dias.                                          |
-|                      | • Entregas incrementais a cada sprint (modelagem, revisão,      |
-|                      |   consolidação final).                                          |
-+----------------------+-----------------------------------------------------------------+
+# Objetivo SMART – Plataforma de Mensageria Corporativa
 
-```
+## **S – Specific (Específico)**  
+Implementar uma plataforma corporativa de mensageria assíncrona baseada em RabbitMQ para padronizar a troca de informações entre sistemas, reduzir falhas operacionais e aumentar a rastreabilidade das integrações.
+
+## **M – Measurable (Mensurável)**  
+- Reduzir em **60%** as falhas de integração registradas mensalmente.  
+- Diminuir em **50%** o tempo de reprocessamento manual.  
+- Aumentar em **40%** a eficiência operacional das equipes (tempo médio de resolução – MTTR).  
+- Garantir **100%** de rastreabilidade dos eventos com logs centralizados e DLQ.  
+
+## **A – Attainable (Atingível)**  
+O objetivo é viável dada a disponibilidade:  
+- da equipe de TI (Dev + Ops),  
+- da infraestrutura necessária já existente em cloud,  
+- da maturidade técnica do time em APIs e integrações,  
+- e da possibilidade de adoção gradual (migração por domínios).
+
+## **R – Relevant (Relevante)**  
+O objetivo responde diretamente às principais dores identificadas nas personas (Mariana – Analista de Operações e Lucas – Desenvolvedor Backend):  
+- Falhas recorrentes entre sistemas  
+- Falta de padronização e rastreabilidade  
+- Retrabalho elevado  
+- Baixa autonomia operacional  
+- Hotfixes constantes  
+Sua implementação gera impacto imediato na operação e prepara a empresa para um crescimento sustentável.
+
+## **T – Time-Based (Temporal)**  
+Concluir a implantação do MVP funcional da plataforma de mensageria em **até 12 semanas**, com:  
+- Setup da infraestrutura  
+- Padronização dos eventos  
+- DLQ + Retry automatizado  
+- Logs e métricas centralizadas  
+- 1 fluxo crítico migrado para o novo barramento
 
 ---
 
-## DIAGRAMA SMART
-```mermaid
-flowchart TD
+## **Objetivo SMART Consolidado**
 
-    S["**S – Específica**<br>
-    Implantar uma plataforma corporativa unificada de mensageria usando RabbitMQ para desacoplar sistemas, reduzir integrações ponto-a-ponto e suportar arquitetura orientada a eventos com DLQ, retries e consumo assíncrono."]
-
-    M["**M – Mensurável**<br>
-    • Reduzir 70% das integrações ponto-a-ponto.<br>
-    • Reduzir 60% das falhas entre sistemas.<br>
-    • Processar +5.000 eventos/min.<br>
-    • Garantir disponibilidade ≥ 99,5%.<br>
-    • Aumentar resiliência das integrações em 90%."]
-
-    A["**A – Atingível**<br>
-    • Entregar toda a documentação completa da solução já construída:<br>
-      problema, requisitos, C4-1/2/3, ADRs, personas, mapa de empatia, SMART<br>
-      e visão de implantação.<br>
-    • Uso de tecnologias maduras (RabbitMQ, containers, cloud)."]
-
-    R["**R – Relevante**<br>
-    • Resolve falhas que impactam pedidos, estoque e faturamento.<br>
-    • Reduz retrabalho e instabilidade.<br>
-    • Permite evolução independente dos sistemas.<br>
-    • Fundamenta estratégia corporativa de modernização e microserviços."]
-
-    T["**T – Temporal**<br>
-    • Conclusão em **3 sprints de 7 dias** (total: 21 dias).<br>
-    • Entregas incrementais a cada sprint: modelagem → revisão → consolidação."]
-
-    S --> M --> A --> R --> T
-
-```
+**“Implantar, em até 12 semanas, uma plataforma corporativa de mensageria assíncrona baseada em RabbitMQ, capaz de reduzir em 60% as falhas de integração, diminuir em 50% o reprocessamento manual, aumentar em 40% a eficiência operacional e garantir rastreabilidade total dos eventos, atendendo diretamente às necessidades das áreas de Operações e Desenvolvimento.”**
