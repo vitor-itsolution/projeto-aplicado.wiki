@@ -2,39 +2,9 @@
 
 ---
 
-# Persona 1
+# Persona 1 - Mariana Souza
 
-## **Nome:** Mariana Souza  
-**Idade:** 33 anos  
-**Cargo:** Analista de Operações de Integração  
-**Experiência:** 7 anos  
-**Local:** Belo Horizonte – MG
-
-### Responsabilidades
-- Monitorar integrações entre sistemas  
-- Tratar falhas operacionais  
-- Reprocessar mensagens em DLQ  
-- Garantir SLA das integrações  
-- Atuar como suporte nível 2  
-
-### Objetivos
-- Reduzir falhas de integração  
-- Ter visibilidade centralizada dos fluxos  
-- Automatizar reprocessamentos  
-- Garantir estabilidade operacional  
-
-### Dores / Frustrações
-- Pouca visibilidade e logs confusos  
-- Dependência de TI para reprocessar falhas  
-- Integrações ponto-a-ponto difíceis de rastrear  
-- Falhas intermitentes complexas de investigar  
-
-### Necessidades
-- Dashboard em tempo real  
-- Histórico de eventos e DLQs  
-- Capacidade segura de reprocessar eventos  
-- Alertas automáticos  
-- Padronização dos contratos de eventos  
+<img width="1536" height="800" alt="Mariana Souza" src="https://github.com/user-attachments/assets/edd992a9-13ab-4537-ae8e-1b887b258d0a" />
 
 ---
 
