@@ -108,33 +108,55 @@ Criar uma **plataforma unificada de eventos** que atue como um **Event Hub inter
 
 ---
 
-# 4. C4-1 – System Context (Mermaid)
+# 4. C4-1 – System Context
 
 ```mermaid
 flowchart TB
-    %% Estilos opcionais (podem ser removidos se o renderizador não suportar)
+    %% Estilos
     classDef person fill:#fef3c7,stroke:#d97706,color:#111;
     classDef system fill:#e0f2fe,stroke:#0284c7,color:#111;
     classDef external fill:#f3e8ff,stroke:#7c3aed,color:#111;
+    classDef legacy fill:#ffe4e6,stroke:#be123c,color:#111;
 
-    User["Analistas / Desenvolvedores"]:::person
-    ERP["ERP / Sistemas Legados"]:::external
-    CRM["CRM / Sistemas Externos"]:::external
+    %% Atores Humanos
+    User["Analistas de Operações / Desenvolvedores"]:::person
 
-    subgraph Platform["Plataforma de Mensageria Corporativa"]
+    %% Sistemas Externos e Internos Integrados
+    ERP["ERP Corporativo (TOTVS / SAP)"]:::external
+    CRM["CRM de Relacionamento"]:::external
+    PortalPedidos["Portal de Pedidos"]:::external
+    Logistica["Serviço de Logística e Expedição"]:::external
+    Legado["Aplicações Legadas Internas"]:::legacy
+    Microsservicos["Microserviços Modernos (.NET / Node.js)"]:::external
+
+    %% Plataforma de Mensageria
+    subgraph Platform["Plataforma de Mensageria Corporativa (RabbitMQ)"]
         API["Producer API"]:::system
         EventBus["RabbitMQ (Event Bus)"]:::system
         Portal["Management Portal"]:::system
-        Consumers["Consumer Services"]:::system
+        Consumers["Consumer Services\n(Serviços Consumidores)"]:::system
     end
 
+    %% Relações com Plataforma
     User --> Portal
+
     ERP --> API
     CRM --> API
+    PortalPedidos --> API
+    Logistica --> API
+    Legado --> API
+    Microsservicos --> API
+
     API --> EventBus
     EventBus --> Consumers
+
     Consumers --> ERP
     Consumers --> CRM
+    Consumers --> PortalPedidos
+    Consumers --> Logistica
+    Consumers --> Microsservicos
+    Consumers --> Legado
+
 ``` 
 
 ---
