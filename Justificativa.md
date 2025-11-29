@@ -64,13 +64,6 @@ Neste contexto, a criação de um Event Hub interno baseado em RabbitMQ torna-se
 
 ## Proposta de Valor
 
-A solução proposta entrega uma fundação robusta e escalável capaz de transformar a forma como sistemas corporativos trocam informações. A plataforma permite:
+<img width="1536" alt="ChatGPT Image 29 de nov  de 2025, 16_30_17" src="https://github.com/user-attachments/assets/dc9298e0-7a7e-4737-b744-892ad26790de" />
 
-- Comunicação assíncrona confiável.
-- Integridade dos dados em fluxos críticos.
-- Redução de falhas operacionais e custos ocultos.
-- Modernização contínua dos sistemas internos.
-- Melhoria da eficiência operacional e técnica.
-- Maior satisfação e produtividade das equipes envolvidas.
 
-Em síntese, o projeto não apenas resolve problemas atuais, mas cria uma base sustentável para o futuro tecnológico da organização.
