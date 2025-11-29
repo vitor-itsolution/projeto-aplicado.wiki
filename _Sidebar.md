@@ -1,5 +1,5 @@
 ## 1.0 Arquitetura
-* [Visão geral](https://github.com/vitor-itsolution/projeto-aplicado/wiki)
+* [Visão geral](https://github.com/vitor-itsolution/projeto-aplicado/wiki/Vis%C3%A3o-geral)
 * [Problemas de negócio](https://github.com/vitor-itsolution/projeto-aplicado/wiki/Problemas-de-negocio)
 * [Requisitos](https://github.com/vitor-itsolution/projeto-aplicado/wiki/Requisitos)
 * [Diagrama SMART](https://github.com/vitor-itsolution/projeto-aplicado/wiki/Diagrama-SMART)
