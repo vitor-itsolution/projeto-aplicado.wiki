@@ -1,5 +1,4 @@
-```lua
-
+```text
 +----------------------------------------------------------------------------------------+
 |                                     DIAGRAMA SMART                                     |
 |                       Plataforma de Mensageria Corporativa (RabbitMQ)                  |
@@ -15,10 +14,10 @@
 |                      | • Processar 5.000+ eventos/minuto de forma estável.             |
 |                      | • Garantir 99,5% de disponibilidade da mensageria.              |
 +----------------------+-----------------------------------------------------------------+
-| A – Atingível        | • Uso de tecnologias consolidadas (RabbitMQ + Container Apps).  |
-| (Achievable)         | • Estrutura modular de microserviços facilita adoção gradual.    |
-|                      | • Observabilidade completa (logs, métricas, tracing).           |
-|                      | • Arquitetura escalável horizontalmente.                        |
+| A – Atingível        | • Atingir a documentação completa da solução, incluindo         |
+| (Achievable)         |   problema, requisitos, modelos C4 (1,2,3), ADRs, personas,     |
+|                      |   mapa de empatia, SMART e visão de implantação já gerados.     |
+|                      | • Uso de tecnologias consolidadas (RabbitMQ, containers, cloud).|
 +----------------------+-----------------------------------------------------------------+
 | R – Relevante        | • Resolve falhas de integração que impactam faturamento,        |
 | (Relevant)           |   estoque e pedidos.                                            |
@@ -26,10 +25,12 @@
 |                      | • Reduz impacto operacional e esforços de suporte.              |
 |                      | • Fundamenta estratégia de modernização e microserviços.        |
 +----------------------+-----------------------------------------------------------------+
-| T – Temporal         | • MVP funcional em 90 dias.                                     |
-| (Time-bound)         | • Migração de integrações prioritárias em 6 meses.              |
-|                      | • Adoção total da plataforma em até 12 meses.                   |
+| T – Temporal         | • Conclusão desta documentação em 3 sprints de 7 dias,          |
+| (Time-bound)         |   totalizando 21 dias.                                          |
+|                      | • Entregas incrementais a cada sprint (modelagem, revisão,      |
+|                      |   consolidação final).                                          |
 +----------------------+-----------------------------------------------------------------+
+
 ```
 
 ---
