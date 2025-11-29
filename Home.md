@@ -1,7 +1,4 @@
 # Plataforma de Mensageria Corporativa (Event Hub Interno com RabbitMQ)
-## Documento de Arquitetura de Software (DAS)
-
----
 
 # 1. Introdução
 
