@@ -2,7 +2,7 @@
 
 ---
 
-# Persona 1 – Analista de Operações de Integração
+# Persona 1
 
 ## **Nome:** Mariana Souza  
 **Idade:** 33 anos  
@@ -72,7 +72,7 @@
 
 ---
 
-# Persona 2 – Desenvolvedor Backend / Integrações
+# Persona 2
 
 ## **Nome:** Lucas Albuquerque  
 **Idade:** 28 anos  
