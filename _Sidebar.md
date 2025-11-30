@@ -5,6 +5,7 @@
 * [Hipóteses](https://github.com/vitor-itsolution/projeto-aplicado/wiki/Hipoteses)
 * [Solução](https://github.com/vitor-itsolution/projeto-aplicado/wiki/Solucao)
 * [Escopo do Projeto](https://github.com/vitor-itsolution/projeto-aplicado/wiki/Escopo-do-projeto)
+* [Cronograma de Ações Planejadas](https://github.com/vitor-itsolution/projeto-aplicado/wiki/Cronograma)
 * [Problemas de negócio](https://github.com/vitor-itsolution/projeto-aplicado/wiki/Problemas-de-negocio)
 * [Requisitos](https://github.com/vitor-itsolution/projeto-aplicado/wiki/Requisitos)
 * [C4 Model](https://github.com/vitor-itsolution/projeto-aplicado/wiki/C4-Model)
